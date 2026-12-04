@@ -68,15 +68,28 @@ jobs:
                Si el issue ya tenía labels de tipo, área o prioridad que ya no corresponden, quítalos con `--remove-label`.
                No toques los demás labels.
             4. No modifiques el título ni la descripción del issue, no publiques comentarios y no cambies el código.
-            5. Escribe el diagnóstico, en español y en Markdown, en el archivo `triage/diagnosis.md`, con estas secciones:
-               - Resumen del problema o petición
-               - Clasificación (labels elegidos y por qué)
-               - Análisis y causa probable, con referencias `archivo:línea`
-               - Archivos y funciones afectados
-               - Propuesta de solución en pasos concretos
-               - Riesgos y consideraciones
-               - Criterios de aceptación y cómo verificar
-               - Preguntas abiertas (solo si el issue es ambiguo)
+            5. Escribe el diagnóstico, en español y en Markdown, en el archivo `triage/diagnosis.md`,
+               usando exactamente estos encabezados y en este orden:
+
+               ### Resumen
+               ### Clasificación
+               ### Análisis y causa probable
+               ### Archivos y funciones afectados
+               ### Propuesta de solución
+               ### Riesgos y consideraciones
+               ### Criterios de aceptación
+               ### Preguntas abiertas
+
+               Formato del archivo:
+               - Empieza directamente por `### Resumen`. No añadas título general ni encabezados
+                 `#` o `##`: el título del comentario se añade automáticamente.
+               - `Clasificación`: una lista con cada label elegido y el motivo.
+               - `Análisis y causa probable`: referencias `archivo:línea`.
+               - `Propuesta de solución`: lista numerada de pasos concretos.
+               - `Criterios de aceptación`: casillas `- [ ]`, incluyendo cómo verificar cada uno.
+               - `Preguntas abiertas`: omite la sección entera si el issue no es ambiguo.
+               - Pon nombres de archivos, funciones y valores entre comillas invertidas, y usa
+                 bloques de código con lenguaje (```js) para fragmentos de varias líneas.
 
             El diagnóstico debe bastar para implementar la solución después. Distingue lo que has
             comprobado en el código de lo que es una hipótesis.
