@@ -254,6 +254,9 @@ function loop(ts) {
     }
   }
   draw();
+  // lockPiece() puede terminar el juego desde dentro de este mismo frame;
+  // no hay que reprogramar el loop o el juego sigue corriendo tras el game over.
+  if (gameOver) return;
   animId = requestAnimationFrame(loop);
 }
 
