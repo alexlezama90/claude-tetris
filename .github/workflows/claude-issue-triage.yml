@@ -46,6 +46,7 @@ jobs:
                  - **Expected behavior** (for bugs): what should happen
                  - **Suggested labels**: the labels you applied and why
                - A closing note thanking the contributor
+            The comment body MUST be written in valid GitHub Flavored Markdown that GitHub renders correctly: use real line breaks, blank lines between blocks, `###` headings, `-` lists and `**bold**`, and wrap code or commands in fenced code blocks. Do not use HTML or escape sequences such as a literal `\n`.
             Use the `gh` CLI to apply labels and post the comment. Example commands:
               gh issue edit ${{ github.event.issue.number }} --add-label "bug" --repo ${{ github.repository }}
               gh issue comment ${{ github.event.issue.number }} --body "..." --repo ${{ github.repository }}
