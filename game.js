@@ -40,6 +40,7 @@ const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
 
+let gridColor = '#22222e';
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 
 function createBoard() {
@@ -169,7 +170,7 @@ function drawBlock(context, x, y, colorIndex, size, alpha) {
 }
 
 function drawGrid() {
-  ctx.strokeStyle = '#22222e';
+  ctx.strokeStyle = gridColor;
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -300,5 +301,27 @@ document.addEventListener('keydown', e => {
 });
 
 restartBtn.addEventListener('click', init);
+
+// Tema: oscuro por defecto; el switch alterna a claro y viceversa.
+const themeToggle = document.getElementById('theme-toggle');
+const themeText = document.getElementById('theme-text');
+
+function applyTheme(theme) {
+  const light = theme === 'light';
+  if (light) document.body.setAttribute('data-theme', 'light');
+  else document.body.removeAttribute('data-theme');
+  themeToggle.setAttribute('aria-checked', String(light));
+  themeText.textContent = light ? 'Claro' : 'Oscuro';
+  gridColor = getComputedStyle(document.body).getPropertyValue('--grid').trim() || gridColor;
+  if (current) draw();
+}
+
+themeToggle.addEventListener('click', () => {
+  const light = document.body.getAttribute('data-theme') !== 'light';
+  applyTheme(light ? 'light' : 'dark');
+  themeToggle.blur(); // evita que Space reactive el botón durante el juego
+});
+
+applyTheme('dark');
 
 init();
