@@ -42,6 +42,30 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Sistema de puntuación** clásico de Tetris (100 / 300 / 500 / 800 multiplicado por nivel).
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
+- **Hold** (`C` o `Shift`): guarda la pieza actual y recupérala después. Solo se puede usar una vez por pieza; el panel se atenúa mientras está bloqueado.
+- **Combos y bonus**: limpiar líneas en piezas consecutivas multiplica la puntuación (×1, ×2, ×3…). **T-spin** (regla de las 3 esquinas) sustituye la tabla de líneas por 400 / 800 / 1200 / 1600 × nivel. **B2B** (Tetris o T-spin con línea seguidos) multiplica por ×1,5. **Perfect Clear** (tablero vacío) suma 2000 × nivel. Los avisos aparecen sobre el tablero, las filas limpiadas parpadean y hay efectos de sonido (`M` los silencia).
+- **Habilidades** (`E`): cada línea llena la barra de energía (12 % por línea). Con la barra completa, `E` abre un menú (el juego se pausa) y eliges una habilidad con `1`–`5`; se gasta toda la energía:
+  1. **Próximas 5**: muestra las siguientes 5 piezas (las 4 de después de `NEXT` aparecen en un panel a la izquierda).
+  2. **Cambiar pieza**: sustituye la pieza actual por otra estándar al azar.
+  3. **Tiempo lento**: la caída automática va 3 veces más lenta durante 10 s.
+  4. **Deshacer**: devuelve la última pieza fijada (con tablero, puntos y líneas). No disponible si no hay nada que deshacer.
+  5. **Hold extra**: permite usar la reserva aunque ya la hayas usado con esta pieza.
+- **Modos de juego** (selector `MODO`, reinicia la partida): Clásico, **Contrarreloj** (40 líneas en 2:00), **Basura** (sobrevive 2:00 con una fila de basura cada 10 s), **Bloques fijos** (20 líneas con el tablero ya lleno), **Invisibles** (10 líneas; las piezas se ocultan al fijarse pero siguen estorbando) y **Rotación inversa** (30 líneas; desde el nivel 2 la rotación es antihoraria).
+- **Piezas no estándar**: con un 10 % de probabilidad aparece una pieza especial en lugar de una estándar:
+  - Pentominós de 5 bloques: **+**, **U** e **Y**.
+  - **3×3 hueca** (8 bloques con el centro vacío): una pieza de reto.
+  - **1×1**: premio garantizado en la siguiente pieza tras limpiar 4 líneas de golpe (Tetris).
+- **Power-ups**: cada 5 líneas, la pieza que aparece en `NEXT` es un bloque especial de 1×1 que aplica su efecto al aterrizar:
+
+  | Power-up   | Icono | Efecto                                                                                   |
+  | ---------- | ----- | ---------------------------------------------------------------------------------------- |
+  | Bomba      | 💣    | Destruye el área 3×3 centrada en el bloque                                               |
+  | Rayo       | ↔ / ↕ | Limpia la fila (↔) o la columna (↕) donde aterriza                                       |
+  | Tinte      | 🎨    | Convierte en comodines (`?`) todos los bloques del color sobre el que cae                |
+  | Gravedad   | ⬇     | Compacta los huecos: todos los bloques caen hasta apoyarse                               |
+  | Congelar   | ❄     | Detiene la caída automática durante 5 s (el movimiento manual sigue funcionando)        |
+
+  Los comodines cuentan como bloques normales para completar filas; al limpiar una fila que contiene uno, desaparecen todos los comodines del tablero (+50 puntos cada uno). Bomba y Rayo suman 10 puntos por bloque destruido.
 
 ---
 
@@ -84,7 +108,11 @@ Después abre `http://localhost:8000` en el navegador.
 | `↑` o `X` | Rotar la pieza en sentido horario |
 | `↓`       | Soft drop (bajar más rápido)      |
 | `Espacio` | Hard drop (caída instantánea)     |
+| `C` / `Shift` | Hold (reservar / intercambiar pieza) |
+| `E`       | Menú de habilidades (con la barra llena) |
+| `1`–`5`   | Elegir habilidad en el menú       |
 | `P`       | Pausar / reanudar                 |
+| `M`       | Silenciar / activar el sonido     |
 
 ---
 
@@ -97,8 +125,8 @@ El juego se compone de tres archivos que cooperan:
 Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
-- Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
-- Un overlay para los estados **PAUSA** y **GAME OVER**.
+- Un panel derecho con `SCORE`, `LINES`, `LEVEL`, `COMBO`, la siguiente pieza, el selector de modo, el tema y los controles, y uno izquierdo con `HOLD`, la barra de `ENERGÍA` y las `PRÓXIMAS` piezas reveladas.
+- Un overlay para los estados **PAUSA**, **GAME OVER** y victoria, y otro para el menú de habilidades.
 
 ### 2. `style.css`
 
@@ -173,7 +201,11 @@ Algunos parámetros fáciles de tunear en `game.js`:
 | `COLS`         | Columnas del tablero                     | `10`                  |
 | `ROWS`         | Filas del tablero                        | `20`                  |
 | `BLOCK`        | Tamaño en píxeles de cada celda          | `30`                  |
-| `COLORS`       | Paleta de colores por tipo de pieza      | 7 colores             |
+| `COLORS`       | Paleta de colores por tipo de pieza      | 13 colores + comodín  |
+| `EXTRA_CHANCE` | Probabilidad de pieza no estándar        | `0.1`                 |
+| `POWER_EVERY`  | Líneas entre power-ups                   | `5`                   |
+| `ENERGY_PER_LINE` | Energía ganada por línea (de 100)     | `12`                  |
+| `MODES`        | Objetivos y reglas de cada modo          | ver `game.js`         |
 | `LINE_SCORES`  | Puntos por 1, 2, 3 o 4 líneas eliminadas | `[0,100,300,500,800]` |
 | `dropInterval` | Velocidad inicial de caída en ms         | `1000`                |
 

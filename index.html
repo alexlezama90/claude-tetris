@@ -10,6 +10,26 @@
   <div class="wrapper">
     <h1 class="title">TETRIS</h1>
     <div class="game-container">
+      <aside class="panel panel-left">
+        <div class="panel-section">
+          <span class="label">HOLD</span>
+          <canvas id="hold-canvas" class="mini-canvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="panel-section">
+          <span class="label">ENERGÍA</span>
+          <div id="energy" class="energy">
+            <div id="energy-fill" class="energy-fill"></div>
+            <span id="energy-hint" class="energy-hint">0%</span>
+          </div>
+        </div>
+
+        <div id="preview-section" class="panel-section hidden">
+          <span class="label">PRÓXIMAS</span>
+          <canvas id="preview-canvas" class="mini-canvas" width="120" height="120"></canvas>
+        </div>
+      </aside>
+
       <canvas id="board" width="300" height="600"></canvas>
 
       <aside class="panel">
@@ -25,10 +45,28 @@
           <span class="label">LEVEL</span>
           <span class="value" id="level">1</span>
         </div>
+        <div class="panel-section">
+          <span class="label">COMBO</span>
+          <span class="value" id="combo">—</span>
+        </div>
 
         <div class="panel-section">
           <span class="label">NEXT</span>
-          <canvas id="next-canvas" width="120" height="120"></canvas>
+          <canvas id="next-canvas" class="mini-canvas" width="120" height="120"></canvas>
+        </div>
+
+        <div class="panel-section">
+          <span class="label">MODO</span>
+          <select id="mode-select" class="mode-select" aria-label="Modo de juego">
+            <option value="classic">Clásico</option>
+            <option value="sprint">Contrarreloj</option>
+            <option value="garbage">Basura</option>
+            <option value="fixed">Bloques fijos</option>
+            <option value="invisible">Invisibles</option>
+            <option value="reverse">Rotación inversa</option>
+          </select>
+          <span id="mode-desc" class="mode-desc"></span>
+          <span id="objective" class="objective">—</span>
         </div>
 
         <div class="panel-section">
@@ -46,7 +84,10 @@
             <li><kbd>↑</kbd> rotar</li>
             <li><kbd>↓</kbd> bajar</li>
             <li><kbd>Space</kbd> caída</li>
+            <li><kbd>C</kbd> / <kbd>Shift</kbd> hold</li>
+            <li><kbd>E</kbd> habilidades</li>
             <li><kbd>P</kbd> pausa</li>
+            <li><kbd>M</kbd> sonido</li>
           </ul>
         </div>
       </aside>
@@ -56,6 +97,18 @@
           <p id="overlay-title">GAME OVER</p>
           <p id="overlay-score"></p>
           <button id="restart-btn">Reiniciar</button>
+        </div>
+      </div>
+
+      <div id="ability-menu" class="overlay hidden">
+        <div class="overlay-box">
+          <p class="menu-title">HABILIDAD</p>
+          <button type="button" class="ability-btn" data-ability="preview"><kbd>1</kbd> Ver las siguientes 5 piezas</button>
+          <button type="button" class="ability-btn" data-ability="swap"><kbd>2</kbd> Cambiar la pieza actual</button>
+          <button type="button" class="ability-btn" data-ability="slow"><kbd>3</kbd> Ralentizar el tiempo 10 s</button>
+          <button type="button" class="ability-btn" data-ability="undo"><kbd>4</kbd> Deshacer la última colocación</button>
+          <button type="button" class="ability-btn" data-ability="hold"><kbd>5</kbd> Hold extra (usar la reserva otra vez)</button>
+          <p class="menu-hint">Esc o E para cancelar</p>
         </div>
       </div>
     </div>
